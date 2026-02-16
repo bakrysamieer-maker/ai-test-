@@ -1,0 +1,494 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0f1a;
+  --bg-card: #121a2e;
+  --bg-card-hover: #172240;
+  --primary: #00bcd4;
+  --primary-dark: #0097a7;
+  --accent: #26c6da;
+  --green: #4caf50;
+  --green-dark: #388e3c;
+  --red: #ef5350;
+  --red-dark: #c62828;
+  --orange: #ff9800;
+  --yellow: #ffeb3b;
+  --text: #e0e0e0;
+  --text-dim: #90a4ae;
+  --text-bright: #ffffff;
+  --border: #1e2d4a;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* === Header === */
+header {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+
+/* === Cards === */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  color: var(--text-bright);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* === Timer === */
+.timer-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  min-width: 70px;
+  text-align: center;
+}
+
+.time-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-top: 0.35rem;
+}
+
+.time-sep {
+  font-size: 2.5rem;
+  color: var(--primary);
+  font-weight: 300;
+  margin-top: -1rem;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.fasting-status {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  min-height: 1.4rem;
+}
+
+/* === Buttons === */
+.btn {
+  padding: 0.65rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: var(--green);
+  color: #fff;
+}
+.btn-start:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.btn-stop {
+  background: var(--red);
+  color: #fff;
+}
+.btn-stop:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+.btn-reset {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+}
+.btn-reset:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  color: var(--text);
+}
+
+.btn-water {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+.btn-water:hover {
+  background: var(--primary-dark);
+}
+
+.btn-water-reset {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-water-reset:hover {
+  background: var(--bg-card-hover);
+}
+
+/* === Autophagy Meter === */
+.autophagy-meter {
+  margin-bottom: 1.25rem;
+}
+
+.meter-bar {
+  height: 20px;
+  background: #1a2540;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4caf50, #8bc34a, #ffeb3b, #ff9800, #f44336);
+  transition: width 1s ease;
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.autophagy-info {
+  background: #0d1525;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.autophagy-level {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.autophagy-level .label {
+  color: var(--text-dim);
+}
+
+.autophagy-level .value {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.autophagy-desc {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* === Benefits Timeline === */
+.benefits-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.benefits-timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.benefit-item {
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: #0d1525;
+  border-radius: 8px;
+  border-left: 3px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.benefit-item.achieved {
+  border-left-color: var(--green);
+  background: rgba(76, 175, 80, 0.08);
+}
+
+.benefit-item.active {
+  border-left-color: var(--primary);
+  background: rgba(0, 188, 212, 0.08);
+  box-shadow: 0 0 12px rgba(0, 188, 212, 0.1);
+}
+
+.benefit-item::before {
+  content: '';
+  position: absolute;
+  left: -2.35rem;
+  top: 1rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2px solid var(--bg-card);
+  z-index: 1;
+}
+
+.benefit-item.achieved::before {
+  background: var(--green);
+}
+
+.benefit-item.active::before {
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.benefit-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.benefit-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 0.25rem 0;
+}
+
+.benefit-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+/* === Stats Grid === */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #0d1525;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  width: 40px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  display: block;
+}
+
+.stat-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  display: block;
+}
+
+/* === Water Tracker === */
+.water-tracker {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.water-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.water-bottle {
+  width: 60px;
+  height: 140px;
+  border: 2px solid var(--primary);
+  border-radius: 0 0 12px 12px;
+  position: relative;
+  overflow: hidden;
+  background: #0d1525;
+}
+
+.water-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, rgba(0,188,212,0.6), rgba(0,188,212,0.9));
+  transition: height 0.5s ease;
+  border-radius: 0 0 10px 10px;
+}
+
+.water-amount {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.water-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* === History === */
+.history-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #0d1525;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.history-date {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.history-duration {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-bright);
+}
+
+.history-autophagy {
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+.empty-history {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  padding: 2rem;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* === Responsive === */
+@media (max-width: 520px) {
+  .time-value {
+    font-size: 2rem;
+    min-width: 48px;
+  }
+  .time-sep {
+    font-size: 1.5rem;
+  }
+  .timer-display {
+    gap: 0.25rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-card);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}

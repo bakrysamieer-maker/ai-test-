@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Fasting Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Water Fasting Tracker</h1>
+      <p class="subtitle">Track your fast, autophagy &amp; health benefits</p>
+    </header>
+
+    <main>
+      <!-- Timer Section -->
+      <section class="timer-section card">
+        <h2>Fasting Timer</h2>
+        <div class="timer-display">
+          <div class="time-block">
+            <span id="days" class="time-value">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-block">
+            <span id="hours" class="time-value">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-block">
+            <span id="minutes" class="time-value">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-block">
+            <span id="seconds" class="time-value">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button id="startBtn" class="btn btn-start">Start Fast</button>
+          <button id="stopBtn" class="btn btn-stop" disabled>End Fast</button>
+          <button id="resetBtn" class="btn btn-reset" disabled>Reset</button>
+        </div>
+        <div id="fastingStatus" class="fasting-status"></div>
+      </section>
+
+      <!-- Autophagy Section -->
+      <section class="autophagy-section card">
+        <h2>Autophagy Level</h2>
+        <div class="autophagy-meter">
+          <div class="meter-bar">
+            <div id="autophagyBar" class="meter-fill" style="width: 0%"></div>
+          </div>
+          <div class="meter-labels">
+            <span>None</span>
+            <span>Low</span>
+            <span>Moderate</span>
+            <span>High</span>
+            <span>Peak</span>
+          </div>
+        </div>
+        <div id="autophagyInfo" class="autophagy-info">
+          <div class="autophagy-level">
+            <span class="label">Current Level:</span>
+            <span id="autophagyLevel" class="value">Not fasting</span>
+          </div>
+          <p id="autophagyDesc" class="autophagy-desc">Start a fast to begin tracking autophagy.</p>
+        </div>
+      </section>
+
+      <!-- Health Benefits Timeline -->
+      <section class="benefits-section card">
+        <h2>Health Benefits Timeline</h2>
+        <div id="benefitsTimeline" class="benefits-timeline">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Body Stats -->
+      <section class="stats-section card">
+        <h2>Estimated Body Changes</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">&#x1F525;</div>
+            <div class="stat-info">
+              <span class="stat-label">Blood Sugar</span>
+              <span id="bloodSugar" class="stat-value">Normal</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#x26A1;</div>
+            <div class="stat-info">
+              <span class="stat-label">Ketone Level</span>
+              <span id="ketoneLevel" class="stat-value">Low</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#x1F9EC;</div>
+            <div class="stat-info">
+              <span class="stat-label">Growth Hormone</span>
+              <span id="growthHormone" class="stat-value">Baseline</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#x1F6E1;</div>
+            <div class="stat-info">
+              <span class="stat-label">Inflammation</span>
+              <span id="inflammation" class="stat-value">Normal</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#x1F4AA;</div>
+            <div class="stat-info">
+              <span class="stat-label">Insulin Level</span>
+              <span id="insulinLevel" class="stat-value">Normal</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">&#x1F9E0;</div>
+            <div class="stat-info">
+              <span class="stat-label">Mental Clarity</span>
+              <span id="mentalClarity" class="stat-value">Normal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Water Intake Tracker -->
+      <section class="water-section card">
+        <h2>Water Intake</h2>
+        <div class="water-tracker">
+          <div class="water-visual">
+            <div class="water-bottle">
+              <div id="waterFill" class="water-fill" style="height: 0%"></div>
+            </div>
+            <span id="waterAmount" class="water-amount">0 / 3000 ml</span>
+          </div>
+          <div class="water-controls">
+            <button class="btn btn-water" data-amount="250">+ 250 ml</button>
+            <button class="btn btn-water" data-amount="500">+ 500 ml</button>
+            <button class="btn btn-water" data-amount="100">+ 100 ml</button>
+            <button class="btn btn-water-reset" id="resetWater">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasting History -->
+      <section class="history-section card">
+        <h2>Fasting History</h2>
+        <div id="historyList" class="history-list">
+          <p class="empty-history">No fasting records yet. Complete a fast to see your history.</p>
+        </div>
+        <button id="clearHistory" class="btn btn-reset" style="margin-top: 1rem;">Clear History</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Water Fasting Tracker &mdash; For educational purposes only. Consult a doctor before extended fasting.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
