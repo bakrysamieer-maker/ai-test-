@@ -31,6 +31,8 @@
   const resetWater = $('#resetWater');
   const historyList = $('#historyList');
   const clearHistory = $('#clearHistory');
+  const notifyBtn = $('#notifyBtn');
+  const notifyStatus = $('#notifyStatus');
 
   // --- Health Benefits Milestones ---
   const milestones = [
@@ -95,6 +97,60 @@
       desc: 'Deep metabolic reset. Enhanced cellular resilience. Improved insulin sensitivity. Extended autophagy benefits accumulate. Consult a doctor for fasts this long.',
     },
   ];
+
+  // --- Chrome Notifications ---
+  const NOTIFY_MILESTONES = [12, 16, 18, 24, 36, 48, 72, 96, 120];
+  let notifiedMilestones = new Set();
+
+  function updateNotifyButton() {
+    if (!('Notification' in window)) {
+      notifyBtn.disabled = true;
+      notifyBtn.textContent = 'Notifications Not Supported';
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      notifyBtn.textContent = 'Notifications Enabled';
+      notifyBtn.classList.add('btn-notify-active');
+      notifyStatus.textContent = '';
+    } else if (Notification.permission === 'denied') {
+      notifyBtn.disabled = true;
+      notifyBtn.textContent = 'Notifications Blocked';
+      notifyStatus.textContent = 'Allow in browser settings to enable.';
+    } else {
+      notifyBtn.textContent = 'Enable Milestone Notifications';
+      notifyBtn.classList.remove('btn-notify-active');
+    }
+  }
+
+  function requestNotifyPermission() {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted') return;
+    Notification.requestPermission().then(updateNotifyButton);
+  }
+
+  function sendMilestoneNotification(milestone) {
+    if (Notification.permission !== 'granted') return;
+    const m = milestones.find((ms) => ms.hours === milestone);
+    const title = m ? `Fasting Milestone: ${m.title}` : `${milestone}h Fasting Milestone`;
+    const body = m ? m.desc : `You have been fasting for ${milestone} hours!`;
+    const n = new Notification(title, {
+      body,
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">⏱️</text></svg>',
+      tag: `fast-milestone-${milestone}`,
+    });
+    // Auto-close after 8 seconds
+    setTimeout(() => n.close(), 8000);
+  }
+
+  function checkMilestoneNotifications(hours) {
+    if (Notification.permission !== 'granted' || !fastStartTime) return;
+    for (const milestone of NOTIFY_MILESTONES) {
+      if (hours >= milestone && !notifiedMilestones.has(milestone)) {
+        notifiedMilestones.add(milestone);
+        sendMilestoneNotification(milestone);
+      }
+    }
+  }
 
   // --- Autophagy Stages ---
   function getAutophagyInfo(hours) {
@@ -221,6 +277,7 @@
     updateBenefits(totalHours);
     updateBodyStats(totalHours);
     updateFastingStatus(totalHours);
+    checkMilestoneNotifications(totalHours);
   }
 
   function updateFastingStatus(hours) {
@@ -338,6 +395,7 @@
     elapsedMs = 0;
     clearInterval(timerInterval);
     timerInterval = null;
+    notifiedMilestones = new Set();
     startBtn.disabled = false;
     stopBtn.disabled = true;
     resetBtn.disabled = true;
@@ -444,6 +502,7 @@
   startBtn.addEventListener('click', startFast);
   stopBtn.addEventListener('click', stopFast);
   resetBtn.addEventListener('click', resetFast);
+  notifyBtn.addEventListener('click', requestNotifyPermission);
 
   document.querySelectorAll('.btn-water').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -463,4 +522,5 @@
   loadState();
   updateDisplay();
   renderHistory();
+  updateNotifyButton();
 })();

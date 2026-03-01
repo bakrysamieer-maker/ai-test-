@@ -132,6 +132,38 @@ header h1 {
   min-height: 1.4rem;
 }
 
+/* === Notification Bar === */
+.notification-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-notify {
+  background: #5c6bc0;
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 0.45rem 1rem;
+}
+.btn-notify:hover:not(:disabled) {
+  background: #3949ab;
+}
+.btn-notify-active {
+  background: #388e3c;
+  cursor: default;
+}
+.btn-notify-active:hover:not(:disabled) {
+  background: #388e3c;
+}
+
+.notify-status {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
 /* === Buttons === */
 .btn {
   padding: 0.65rem 1.5rem;
